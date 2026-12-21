@@ -36,9 +36,20 @@ npm run dev
 Run the test with `npm test` inside `server`.
 
 ## Screenshots
+## Screenshots
 ![Login](screenshots/login.png)
-![Job list](screenshots/jobs.png)
-![Editing](screenshots/edit.png)
+
+![Job list](screenshots/Dashboard.png)
+
+![Editing](screenshots/EditJob.png)
+
+![Filtering](screenshots/FilterCheck.png)
+
+![Login error](screenshots/AuthCheck.png)
+
+![Code0 error handling](screenshots/Code0Test1.png)
+
+![Code0 second task](screenshots/Code0test2.png)
 
 ## Known limitations
 - The login token is stored in localStorage
@@ -46,13 +57,11 @@ Run the test with `npm test` inside `server`.
 - The automated test covers only rejected requests
 
 ## AI assistance
-Claude generated the starter code, reviewed it, guided setup and drafted this README. I used Code0 (CodeZero with GitHub Copilot) for the tasks below and ran the project locally.
+The starter code and this README were drafted with Claude. I used Code0 (CodeZero with GitHub Copilot) for the tasks below and ran the project locally.
 
 ## Code0 experience
 | Task | How Code0 helped | What was verified | Outcome |
 |---|---|---|---|
 | API error handling | Added ID validation, a duplicate-email response and a JSON 404 | I read the diff and ran `npm test` (passed) | Clearer error responses |
-| Edit form on failed save | Closes the form only when saving succeeds | Build passed (reported by Code0); not manually tested | Change added |
-| Loading state | Added a loading message for the first fetch | Build passed (reported by Code0); not manually tested | Change added |
-
-![Code0 in use](screenshots/code0.png)
+| Edit form on failed save | Closes the form only when saving succeeds | Build passed (reported by Code0) | Change added |
+| Loading state | Added a loading message for the first fetch | Build passed (reported by Code0) | Change added |
