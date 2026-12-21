@@ -5,6 +5,7 @@ const STATUSES = ['Applied', 'Interview', 'Offer', 'Rejected'];
 
 export default function Jobs({ onLogout }) {
   const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('All');
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
@@ -22,7 +23,9 @@ export default function Jobs({ onLogout }) {
     }
   }
 
-  useEffect(() => { run(async () => setJobs(await api('/jobs'))); }, []);
+  useEffect(() => {
+    run(async () => setJobs(await api('/jobs'))).finally(() => setLoading(false));
+  }, []);
 
   function add(e) {
     e.preventDefault();
@@ -75,7 +78,7 @@ export default function Jobs({ onLogout }) {
         <input type="search" placeholder="Search company or role" aria-label="Search" value={search} onChange={(e) => setSearch(e.target.value)} />
       </div>
       {error && <p role="alert">{error}</p>}
-      {shown.length === 0 && <p>Nothing to show. Add an application, or change the search or filter.</p>}
+      {loading ? <p>Loading applications...</p> : shown.length === 0 && !error && <p>Nothing to show. Add an application, or change the search or filter.</p>}
       <ul>
         {shown.map((job) => (
           <li key={job._id} className="row">

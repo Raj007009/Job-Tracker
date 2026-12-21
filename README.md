@@ -1,43 +1,58 @@
-# Job tracker
-Track job applications and their status. Each user sees only their own records.
+# Job Tracker
+
+A small app for keeping track of job applications: where you applied, for what role, and where each one stands.
 
 ## Features
-Register and log in, add, edit and delete applications, record the date applied, change status, search, and filter with counts.
+- Register and log in
+- Add, edit and delete applications, with the date applied
+- Mark each as Applied, Interview, Offer or Rejected
+- Search by company or role, and filter by status
+- Each user sees only their own applications
 
-## Tech stack and architecture
-React (Vite) → REST API (Express) → MongoDB (Mongoose). Passwords are hashed with bcrypt; requests use a JWT.
+## Tech stack
+MongoDB, Express, React (Vite), Node.js, JWT and bcrypt.
 
-    client/src   main.jsx (session), Login.jsx, Jobs.jsx, api.js (fetch wrapper)
-    server/src   index.js (startup), app.js (routes, auth, errors), models.js
-    server/test  API tests for rejected requests
+## Architecture
+React sends a request with the login token. Express checks it, then reads or writes only that user's records in MongoDB.
 
-Request flow: component → api.js adds the JWT → auth middleware → route → Mongoose query scoped to the owner → JSON.
-
-| Method | Route | Purpose |
-|---|---|---|
-| POST | /api/register, /api/login | Get a token |
-| GET, POST | /api/jobs | List, create |
-| PATCH, DELETE | /api/jobs/:id | Update, delete |
+- `client/src`: screens and API helper
+- `server/src`: startup, routes and database models
+- `server/test`: API test
 
 ## Setup
-Needs Node 20.6+ and MongoDB (local or Atlas).
-
-    cd server && npm install && cp .env.example .env   # edit .env
-    npm run dev
-    # second terminal
-    cd client && npm install && npm run dev
-
-Tests: `cd server && npm test`
-
-## Limitations
-The token is kept in localStorage (exposed if the site has an XSS flaw). No rate limiting or pagination.
+You need Node 20.6+ and a MongoDB database (local or Atlas).
+```
+git clone https://github.com/Raj007009/Job-Tracker.git
+cd Job-Tracker/server
+npm install
+cp .env.example .env
+```
+Fill in `.env`, then run `npm run dev`. In a second terminal, from the `Job-Tracker` folder:
+```
+cd client
+npm install
+npm run dev
+```
+Run the test with `npm test` inside `server`.
 
 ## Screenshots
-TODO
+![Login](screenshots/login.png)
+![Job list](screenshots/jobs.png)
+![Editing](screenshots/edit.png)
+
+## Known limitations
+- The login token is stored in localStorage
+- No login rate limiting or pagination
+- The automated test covers only rejected requests
+
+## AI assistance
+Claude generated the starter code, reviewed it, guided setup and drafted this README. I used Code0 (CodeZero with GitHub Copilot) for the tasks below and ran the project locally.
 
 ## Code0 experience
-| Task | How Code0 helped | What I verified | Outcome |
+| Task | How Code0 helped | What was verified | Outcome |
 |---|---|---|---|
-| TODO | | | |
-| TODO | | | |
-| TODO | | | |
+| API error handling | Added ID validation, a duplicate-email response and a JSON 404 | I read the diff and ran `npm test` (passed) | Clearer error responses |
+| Edit form on failed save | Closes the form only when saving succeeds | Build passed (reported by Code0); not manually tested | Change added |
+| Loading state | Added a loading message for the first fetch | Build passed (reported by Code0); not manually tested | Change added |
+
+![Code0 in use](screenshots/code0.png)
