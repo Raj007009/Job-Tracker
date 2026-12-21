@@ -15,8 +15,10 @@ export default function Jobs({ onLogout }) {
     try {
       setError('');
       await action();
+      return true;
     } catch (err) {
       err.status === 401 ? onLogout() : setError(err.message);
+      return false;
     }
   }
 
@@ -39,7 +41,9 @@ export default function Jobs({ onLogout }) {
 
   function saveEdit(e, id) {
     e.preventDefault();
-    update(id, Object.fromEntries(new FormData(e.target))).then(() => setEditing(null));
+    update(id, Object.fromEntries(new FormData(e.target))).then((saved) => {
+      if (saved) setEditing(null);
+    });
   }
 
   const remove = (id) => run(async () => {
