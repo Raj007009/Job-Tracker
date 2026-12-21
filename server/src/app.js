@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import mongoose from 'mongoose';
 import { User, Job } from './models.js';
 
 export const app = express();
@@ -47,6 +48,11 @@ const pick = ({ company, role, status, appliedOn } = {}) =>
   Object.fromEntries(Object.entries({ company, role, status, appliedOn })
     .filter(([, v]) => v !== undefined && v !== ''));
 
+const validApplicationId = (req, res, next) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) return next(fail(400, 'Invalid application ID'));
+  next();
+};
+
 app.get('/api/jobs', auth, wrap(async (req, res) => {
   res.json(await Job.find({ owner: req.userId }).sort('-createdAt'));
 }));
@@ -55,21 +61,25 @@ app.post('/api/jobs', auth, wrap(async (req, res) => {
   res.status(201).json(await Job.create({ ...pick(req.body), owner: req.userId }));
 }));
 
-app.patch('/api/jobs/:id', auth, wrap(async (req, res) => {
+app.patch('/api/jobs/:id', auth, validApplicationId, wrap(async (req, res) => {
   const job = await Job.findOneAndUpdate(
     { _id: req.params.id, owner: req.userId }, pick(req.body), { new: true, runValidators: true });
   if (!job) throw fail(404, 'Application not found');
   res.json(job);
 }));
 
-app.delete('/api/jobs/:id', auth, wrap(async (req, res) => {
+app.delete('/api/jobs/:id', auth, validApplicationId, wrap(async (req, res) => {
   const job = await Job.findOneAndDelete({ _id: req.params.id, owner: req.userId });
   if (!job) throw fail(404, 'Application not found');
   res.status(204).end();
 }));
 
+app.use((req, res) => res.status(404).json({ error: 'Not found' }));
+
 app.use((err, req, res, next) => {
-  const status = err.status || (['ValidationError', 'CastError'].includes(err.name) ? 400 : 500);
+  const status = err.status || (err.code === 11000 ? 409 : ['ValidationError', 'CastError'].includes(err.name) ? 400 : 500);
   if (status === 500) console.error(err);
-  res.status(status).json({ error: status === 500 ? 'Something went wrong' : err.message });
+  res.status(status).json({
+    error: status === 500 ? 'Something went wrong' : err.code === 11000 ? 'That email is already registered' : err.message,
+  });
 });
