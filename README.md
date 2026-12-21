@@ -54,7 +54,7 @@ Run the test with `npm test` inside `server`.
 - The automated test covers only rejected requests
 
 ## AI assistance
-The starter code and this README were drafted with Claude. I used Code0 (CodeZero with GitHub Copilot) for the tasks below. I set up the project and tested its main features locally.
+ I used Code0 (CodeZero with GitHub Copilot) for the tasks below. I set up the project and tested its main features locally.
 
 ## Code0 experience
 | Task | How Code0 helped | What was verified | Outcome |
