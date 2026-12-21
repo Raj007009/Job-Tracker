@@ -36,7 +36,6 @@ npm run dev
 Run the test with `npm test` inside `server`.
 
 ## Screenshots
-## Screenshots
 ![Login](screenshots/login.png)
 
 ![Job list](screenshots/Dashboard.png)
@@ -44,8 +43,6 @@ Run the test with `npm test` inside `server`.
 ![Editing](screenshots/EditJob.png)
 
 ![Filtering](screenshots/FilterCheck.png)
-
-![Login error](screenshots/AuthCheck.png)
 
 ![Code0 error handling](screenshots/Code0Test1.png)
 
@@ -57,11 +54,11 @@ Run the test with `npm test` inside `server`.
 - The automated test covers only rejected requests
 
 ## AI assistance
-The starter code and this README were drafted with Claude. I used Code0 (CodeZero with GitHub Copilot) for the tasks below and ran the project locally.
+The starter code and this README were drafted with Claude. I used Code0 (CodeZero with GitHub Copilot) for the tasks below. I set up the project and tested its main features locally.
 
 ## Code0 experience
 | Task | How Code0 helped | What was verified | Outcome |
 |---|---|---|---|
 | API error handling | Added ID validation, a duplicate-email response and a JSON 404 | I read the diff and ran `npm test` (passed) | Clearer error responses |
-| Edit form on failed save | Closes the form only when saving succeeds | Build passed (reported by Code0) | Change added |
-| Loading state | Added a loading message for the first fetch | Build passed (reported by Code0) | Change added |
+| Edit form on failed save | Closes the form only when saving succeeds | I stopped the server and clicked Save, then restarted it and saved again | Edits are kept when saving fails |
+| Loading state | Added a loading message for the first fetch | I tested the loading message in the browser | Loading message shows before the list |
